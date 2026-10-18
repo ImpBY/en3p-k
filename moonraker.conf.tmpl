@@ -6,3 +6,26 @@
 # local additions go below the include.
 
 [include en3p-k/moonraker.conf]
+
+# Site-specific update_manager entries go here, below the include: a section
+# repeated here is merged with the included one, and options set here win.
+# origin must match the clone's remote on the host (git remote -v).
+
+# Display Connector (Neptune specific)
+# [update_manager klipperlcd]
+# type: git_repo
+# path: ~/klipperlcd
+# origin: https://<forge-host>/<owner>/klipperlcd.git
+# primary_branch: main
+# managed_services: klipperlcd
+# is_system_service: False
+# info_tags:
+#     desc=klipperlcd Display Connector
+
+# Auto upgrade firmware
+# [update_manager 3dprinter-tools]
+# type: git_repo
+# path: ~/3dprinter-tools
+# origin: https://<forge-host>/<owner>/3dprinter-tools.git
+# primary_branch: main
+# is_system_service: False

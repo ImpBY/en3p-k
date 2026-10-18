@@ -8,6 +8,12 @@ Moonraker behind HTTPS with authorization. nginx on the host now publishes Fluid
 - `moonraker.conf`: `[authorization] trusted_clients` is only `127.0.0.1` (klipperlcd, mcu-firmware-sync, KIAUH); LAN clients log in or send the API key. `force_logins` stays `False`, because `True` would also drop trust from localhost. `cors_domains` is gone: Fluidd is served from the same origin as the API, and the `*.lan`, `*.local`, localhost and hosted Mainsail/Fluidd entries are no longer needed.
 - Clients that called `http://<host>:7125` from another machine (slicer profiles, `3Dprinter-tools` run from a workstation) now go through `https://<printer-host>` with the API key.
 
+Site-specific values leave the public repository.
+
+- `moonraker.conf`: `[update_manager klipperlcd]` and `[update_manager 3dprinter-tools]` are gone; both clones come from a self-hosted forge, so their sections move to the local `~/printer_data/config/moonraker.conf` below the include. Without them the repository config loads cleanly and simply does not track those two clones.
+- `moonraker.conf.tmpl`: commented example of both sections with a placeholder origin. Moonraker merges a section repeated in the local file with the included one, option by option, and the local value wins; a section repeated within one file is a config error.
+- `moonraker.conf`: the power device examples use placeholder addresses.
+
 ## 2026-09-17
 
 Layout on the host: the checkout moves from `~/printer_data/config` to `~/printer_data/config/en3p-k`. Moonraker's update_manager keeps its repository path read-only in the UI, so nesting it leaves the rest of the config root editable while the repository files stay delivered by Update and never get dirty.
