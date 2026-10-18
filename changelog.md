@@ -1,5 +1,13 @@
 # Changelog
 
+## 2026-10-18
+
+Moonraker behind HTTPS with authorization. nginx on the host now publishes Fluidd under a single HTTPS name (plain HTTP redirects there, Mainsail is no longer published), so Moonraker itself no longer has to face the LAN.
+
+- `moonraker.conf`: `[server] host: 127.0.0.1` instead of `0.0.0.0`, so the port cannot be called directly to skip authorization.
+- `moonraker.conf`: `[authorization] trusted_clients` is only `127.0.0.1` (klipperlcd, mcu-firmware-sync, KIAUH); LAN clients log in or send the API key. `force_logins` stays `False`, because `True` would also drop trust from localhost. `cors_domains` is gone: Fluidd is served from the same origin as the API, and the `*.lan`, `*.local`, localhost and hosted Mainsail/Fluidd entries are no longer needed.
+- Clients that called `http://<host>:7125` from another machine (slicer profiles, `3Dprinter-tools` run from a workstation) now go through `https://<printer-host>` with the API key.
+
 ## 2026-09-17
 
 Layout on the host: the checkout moves from `~/printer_data/config` to `~/printer_data/config/en3p-k`. Moonraker's update_manager keeps its repository path read-only in the UI, so nesting it leaves the rest of the config root editable while the repository files stay delivered by Update and never get dirty.
