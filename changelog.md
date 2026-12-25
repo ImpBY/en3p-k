@@ -1,5 +1,9 @@
 # Changelog
 
+## 2026-12-25
+
+- Removed `extension/klipper_lcd.cfg` (`_LCD_BED_LEVELING`, `_LCD_LEVELING_SAVE`): the KlipperLCD panel has had no leveling screen since its firmware rework, and nothing calls these macros.
+
 ## 2026-10-18
 
 Moonraker behind HTTPS with authorization. nginx on the host now publishes Fluidd under a single HTTPS name (plain HTTP redirects there, Mainsail is no longer published), so Moonraker itself no longer has to face the LAN.
