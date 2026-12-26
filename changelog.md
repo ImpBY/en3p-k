@@ -2,13 +2,15 @@
 
 ## 2026-12-26
 
-`START_PRINT` keeps the nozzle clean through the bed scan and wipes it again before the first layer.
+`START_PRINT` keeps the nozzle clean through the bed scan and brushes it again right before the print.
 
-- `extension/start_end.cfg`: the filament is pulled back 10mm before the brush wipe, tap and mesh, and returned at printing temperature before the purge. The pull-back runs at `max(180, EXTRUDER - 30)`, because the tap window (165-185C) can sit below `min_extrude_temp` (170); the nozzle then cools back to the tap window.
+- `extension/start_end.cfg`: the filament is pulled back 7mm before the brush wipe, tap and mesh, and returned at printing temperature before the purge. The pull-back runs at `max(180, EXTRUDER - 30)`, because the tap window (165-185C) can sit below `min_extrude_temp` (170); the nozzle then cools back to the tap window.
 - `extension/nozzle.cfg`: `_SCAN_RETRACT` and `_SCAN_UNRETRACT` keep the pulled-back state in `[save_variables]`, so a start cancelled or shut down in between does not pull back twice, even after a Klipper restart. `CANCEL_PRINT` does not return the filament: it also runs on errors, where a rejected cold extrusion would stop it before the heaters go off.
-- `extension/start_end.cfg`: after the hot purge the filament is pulled back again before the brush and returned in the corner wipe, instead of a 2mm retract and five straight passes: the nozzle kept oozing and smeared the plastic over its cone. The purge runs at 2.5mm/s without a pause and the brush makes one round, so the print starts sooner.
+- `extension/start_end.cfg`: after the hot purge the filament is pulled back again before the brush and returned at the start of the prime line, instead of a 2mm retract and five straight passes: the nozzle kept oozing and smeared the plastic over its cone. The purge runs at 2.5mm/s without a pause and the brush makes one round, so the print starts sooner.
 - `extension/nozzle.cfg`: `CLEAN_NOZZLE_BRUSH` brushes in overlapping circles (radius 1.5mm) instead of straight passes, so the cone is reached from all sides; `PASSES` sets the number of rounds (default 2).
-- `extension/nozzle.cfg`: `_WIPE_NOZZLE_CORNER` returns the filament and leaves the drop in the front left corner of the bed (X2-12, Y2-8) with a zigzag 0.2mm above the tapped Z=0, without the shift of the active mesh. A pass over the left bed edge was tried first: it cleared the bed but left the plastic on the cone.
+- `extension/nozzle.cfg`: `_PRIME_LINE` returns the filament and prints a 100mm line along the front bed edge (X3.5-103.5, Y2), 0.2mm above the tapped Z=0, without the shift of the active mesh. The model follows at once, without a retract or a move back to X0 Y0. A pass over the left bed edge and a zigzag in the front left corner were tried first.
+- `extension/start_end.cfg`: `END_PRINT` pulls the filament back 7mm while the nozzle is hot, with the same saved state, so the next `START_PRINT` does not pull back again.
+- `core/mcu.cfg`: inserting filament clears the saved pulled-back state.
 
 ## 2026-12-25
 
