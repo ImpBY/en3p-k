@@ -12,6 +12,8 @@
 - `extension/start_end.cfg`: `START_PRINT` takes the nozzle diameter from the slicer as `NOZZLE` (for OrcaSlicer: `NOZZLE={nozzle_diameter[0]}`) and falls back to `nozzle_diameter` in `core/mcu.cfg`; the purge speed, the prime line speed and its filament follow it.
 - `extension/start_end.cfg`: `END_PRINT` turns the part fan on at 20% with its first command instead of after parking, to cool the nozzle and the oozing plastic. It does not pull the filament back: the slicer has already retracted.
 - `core/mcu.cfg`: inserting filament clears the saved pulled-back state.
+- `extension/start_end.cfg`: `START_PRINT` raises Z by 0.45um for every degree the printing temperature lies above 210C, the temperature `tap_z_offset` was tuned at: the tap is made at 170C at most, and the nozzle keeps growing after it. PLA at 210C prints as before, PETG at 245C 0.016mm higher.
+- `extension/btt_eddy_duo.cfg`: `Z_OFFSET_APPLY_PROBE` leaves that part out of `tap_z_offset`, so a babystep can be saved with any filament.
 
 ## 2026-12-25
 
