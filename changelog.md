@@ -1,5 +1,13 @@
 # Changelog
 
+## 2026-12-26
+
+`START_PRINT` keeps the nozzle clean through the bed scan and trims it before the first layer.
+
+- `extension/start_end.cfg`: the filament is pulled back 10mm before the brush wipe, tap and mesh, and returned at printing temperature before the purge. The pull-back runs at `max(180, EXTRUDER - 30)`, because the tap window (165-185C) can sit below `min_extrude_temp` (170); the nozzle then cools back to the tap window.
+- `extension/nozzle.cfg`: `_SCAN_RETRACT` and `_SCAN_UNRETRACT` keep the pulled-back state in `[save_variables]`, so a start cancelled or shut down in between does not pull back twice, even after a Klipper restart. `CANCEL_PRINT` does not return the filament: it also runs on errors, where a rejected cold extrusion would stop it before the heaters go off.
+- `extension/nozzle.cfg`: `_TRIM_NOZZLE` passes the hot nozzle once over the left bed edge, 0.08mm above it, after the hot wipe. The adaptive mesh does not reach the edge, so the height comes from an extra tap at the left mesh bound (`_TRIM_NOZZLE_PROBE`) plus `variable_edge_offset`; without a plausible reference the pass is skipped.
+
 ## 2026-12-25
 
 - Removed `extension/klipper_lcd.cfg` (`_LCD_BED_LEVELING`, `_LCD_LEVELING_SAVE`): the KlipperLCD panel has had no leveling screen since its firmware rework, and nothing calls these macros.
