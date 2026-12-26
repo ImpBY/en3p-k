@@ -7,6 +7,7 @@
 - `extension/start_end.cfg`: the filament is pulled back 10mm before the brush wipe, tap and mesh, and returned at printing temperature before the purge. The pull-back runs at `max(180, EXTRUDER - 30)`, because the tap window (165-185C) can sit below `min_extrude_temp` (170); the nozzle then cools back to the tap window.
 - `extension/nozzle.cfg`: `_SCAN_RETRACT` and `_SCAN_UNRETRACT` keep the pulled-back state in `[save_variables]`, so a start cancelled or shut down in between does not pull back twice, even after a Klipper restart. `CANCEL_PRINT` does not return the filament: it also runs on errors, where a rejected cold extrusion would stop it before the heaters go off.
 - `extension/nozzle.cfg`: `_TRIM_NOZZLE` passes the hot nozzle once over the left bed edge, 0.08mm above it, after the hot wipe. The adaptive mesh does not reach the edge, so the height comes from an extra tap at the left mesh bound (`_TRIM_NOZZLE_PROBE`) plus `variable_edge_offset`; without a plausible reference the pass is skipped.
+- `extension/start_end.cfg`: the wide `CLEAN_NOZZLE_BRUSH` pattern runs once more after the hot purge, because the purge sticks to the sides of the nozzle cone, which neither the in-line passes nor the trim reach.
 
 ## 2026-12-25
 
