@@ -6,9 +6,9 @@
 
 - `extension/start_end.cfg`: the filament is pulled back 10mm before the brush wipe, tap and mesh, and returned at printing temperature before the purge. The pull-back runs at `max(180, EXTRUDER - 30)`, because the tap window (165-185C) can sit below `min_extrude_temp` (170); the nozzle then cools back to the tap window.
 - `extension/nozzle.cfg`: `_SCAN_RETRACT` and `_SCAN_UNRETRACT` keep the pulled-back state in `[save_variables]`, so a start cancelled or shut down in between does not pull back twice, even after a Klipper restart. `CANCEL_PRINT` does not return the filament: it also runs on errors, where a rejected cold extrusion would stop it before the heaters go off.
-- `extension/start_end.cfg`: `CLEAN_NOZZLE_BRUSH` runs once more after the hot purge, because the purge sticks to the sides of the nozzle cone, which the in-line passes do not reach.
-- `extension/nozzle.cfg`: `CLEAN_NOZZLE_BRUSH` adds 18 overlapping circles (radius 1.5mm) along the brush between its straight passes, so the cone is brushed from all sides.
-- `extension/nozzle.cfg`: `_WIPE_NOZZLE_CORNER` leaves the last drop in the front left corner of the bed (X2-12, Y2-8) with a zigzag 0.2mm above the tapped Z=0, without the shift of the active mesh. A pass over the left bed edge was tried first: it cleared the bed but left the plastic on the cone.
+- `extension/start_end.cfg`: after the hot purge the filament is pulled back again before the brush and returned in the corner wipe, instead of a 2mm retract and five straight passes: the nozzle kept oozing and smeared the plastic over its cone.
+- `extension/nozzle.cfg`: `CLEAN_NOZZLE_BRUSH` brushes in overlapping circles (radius 1.5mm) instead of straight passes, so the cone is reached from all sides.
+- `extension/nozzle.cfg`: `_WIPE_NOZZLE_CORNER` returns the filament and leaves the drop in the front left corner of the bed (X2-12, Y2-8) with a zigzag 0.2mm above the tapped Z=0, without the shift of the active mesh. A pass over the left bed edge was tried first: it cleared the bed but left the plastic on the cone.
 
 ## 2026-12-25
 
