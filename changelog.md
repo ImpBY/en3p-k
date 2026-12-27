@@ -1,5 +1,13 @@
 # Changelog
 
+## 2026-12-27
+
+`START_PRINT` knows the textured side of the plate.
+
+- `extension/start_end.cfg`: `START_PRINT` takes the plate from the slicer as `PLATE` (for OrcaSlicer: `PLATE="{curr_bed_type}"`). When its name holds "textured", the nozzle goes 0.055mm lower: the tap finds the tops of the texture, while the plastic also fills what lies between them. Measured with PETG as 0.057 +-0.008mm. Without `PLATE`, or with any other one, nothing changes.
+- `extension/btt_eddy_duo.cfg`: `EDDY_TAP` takes `SPACING`: it then taps at five points instead of one and averages them. `START_PRINT` uses it on a textured plate, where a single tap once stood 0.033mm above the mesh.
+- `extension/btt_eddy_duo.cfg`: `Z_OFFSET_APPLY_PROBE` leaves the part for the plate out of `tap_z_offset` as well.
+
 ## 2026-12-26
 
 `START_PRINT` keeps the nozzle clean through the bed scan and brushes it again right before the print.
